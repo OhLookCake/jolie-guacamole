@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Rhyme Time!</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Start screen -->
+    <section id="start-screen" class="screen">
+      <h1 class="title">Rhyme Time!</h1>
+      <p class="tagline">Guess the celebrity &amp; action. You've got 60 seconds!</p>
+      <button id="go-btn" class="big-btn">Go!</button>
+    </section>
+
+    <!-- Play screen -->
+    <section id="play-screen" class="screen hidden">
+      <div class="hud">
+        <div class="score correct-score">✓ <span id="live-correct">0</span></div>
+        <div id="timer" class="timer">60</div>
+        <div class="score pass-score">✗ <span id="live-pass">0</span></div>
+      </div>
+
+      <div class="card-area">
+        <div id="card" class="card">
+          <p id="card-text" class="card-text"></p>
+          <div class="swipe-label swipe-label--pass">PASS</div>
+          <div class="swipe-label swipe-label--correct">GOT IT!</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="pass-btn" class="action-btn pass-btn" aria-label="Pass">✗</button>
+        <button id="correct-btn" class="action-btn correct-btn" aria-label="Correct">✓</button>
+      </div>
+      <p class="hint">Swipe or tap — right for correct, left to pass</p>
+    </section>
+
+    <!-- Results screen -->
+    <section id="results-screen" class="screen hidden">
+      <h2 class="results-title">Time's up!</h2>
+      <div class="results-lists">
+        <div class="results-col">
+          <h3 class="col-head correct-head">Correct — <span id="final-correct">0</span></h3>
+          <ul id="correct-list" class="phrase-list"></ul>
+        </div>
+        <div class="results-col">
+          <h3 class="col-head pass-head">Passed — <span id="final-pass">0</span></h3>
+          <ul id="pass-list" class="phrase-list"></ul>
+        </div>
+      </div>
+      <button id="restart-btn" class="big-btn">Play Again</button>
+    </section>
+  </div>
+
+  <script src="rhymes.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

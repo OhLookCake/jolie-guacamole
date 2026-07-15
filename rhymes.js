@@ -1,0 +1,38 @@
+// Celebrity rhyme cards: each is a phrase where the celebrity's name rhymes
+// with the action they're performing. Add new phrases as plain strings.
+// Kept in its own file for a cleaner codebase; loaded before game.js and
+// exposed as the global `RHYMES` so the app runs fully client-side (file://).
+const RHYMES = [
+  "Barack Obama riding a llama",
+  "Michael McIntyre breathing fire",
+  "Angelina Jolie eating guacamole",
+  "Harry Styles has piles",
+  "Justin Bieber with a fever",
+  "Taylor Swift working a night shift",
+  "Ariana Grande drinking a shandy",
+  "Kanye West failing a test",
+  "Nicki Minaj parking a garage",
+  "Snoop Dogg jogging through fog",
+  "Ed Sheeran cooking a biryani",
+  "Adele ringing a bell",
+  "Bruno Mars eating chocolate bars",
+  "Katy Perry picking a cherry",
+  "Lady Gaga driving a Jaguar",
+  "Will Smith arm-wrestling a blacksmith",
+  "Tom Cruise sipping some booze",
+  "Brad Pitt throwing a fit",
+  "Meryl Streep counting some sheep",
+  "Keanu Reeves rolling up his sleeves",
+  "Dwayne Johnson wearing a Stetson",
+  "Emma Stone answering the phone",
+  "Chris Pratt petting a cat",
+  "Ryan Gosling out there bowling",
+  "Serena Williams counting her millions",
+  "Usain Bolt getting a jolt",
+  "David Beckham chewing some gum",
+  "Rihanna eating a banana",
+  "Drake baking a cake",
+  "Beyoncé riding a sleigh",
+  "Elton John with his slippers on",
+  "Shakira hugging a cheetah",
+];
