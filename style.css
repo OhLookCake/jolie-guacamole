@@ -65,7 +65,7 @@ body {
 }
 
 .instructions {
-  font-size: clamp(1rem, 4.2vw, 1.25rem);
+  font-size: clamp(0.8rem, 3.2vw, 1.25rem);
   color: var(--ink);
   background: rgba(255, 255, 255, 0.92);
   border-radius: 20px;
