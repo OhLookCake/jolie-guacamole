@@ -50,10 +50,11 @@ body {
 
 /* ---- Start screen ---- */
 .title {
-  font-size: clamp(2.5rem, 12vw, 4.5rem);
+  font-size: clamp(1.4rem, 8.5vw, 4.5rem);
   color: #fff;
   text-shadow: 0 4px 0 rgba(0, 0, 0, 0.15);
   letter-spacing: 1px;
+  white-space: nowrap;
 }
 
 .tagline {
@@ -61,6 +62,29 @@ body {
   color: #fff;
   max-width: 22ch;
   line-height: 1.4;
+}
+
+.instructions {
+  font-size: clamp(1rem, 4.2vw, 1.25rem);
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 20px;
+  padding: 20px 22px;
+  max-width: 34ch;
+  line-height: 1.5;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+
+/* Roomier layout on desktops / wide screens */
+@media (min-width: 600px) {
+  #start-screen {
+    max-width: 720px;
+  }
+
+  .instructions {
+    max-width: 56ch;
+    padding: 28px 36px;
+  }
 }
 
 .big-btn {
