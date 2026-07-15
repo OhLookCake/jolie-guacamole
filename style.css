@@ -66,13 +66,16 @@ body {
 
 .instructions {
   font-size: clamp(0.8rem, 3.2vw, 1.25rem);
-  color: var(--ink);
-  background: rgba(255, 255, 255, 0.92);
+  color: #fff2e6;
+  background: rgba(34, 22, 45, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 20px;
   padding: 20px 22px;
   max-width: 34ch;
   line-height: 1.5;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
 }
 
 /* Roomier layout on desktops / wide screens */
