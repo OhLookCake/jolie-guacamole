@@ -48,6 +48,38 @@ body {
   display: none !important;
 }
 
+/* ---- Countdown overlay ---- */
+.countdown {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(34, 22, 45, 0.85);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.countdown-num {
+  font-size: clamp(5rem, 40vw, 16rem);
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 2px;
+  text-shadow: 0 6px 0 rgba(0, 0, 0, 0.18);
+}
+
+.countdown-num.pop {
+  animation: countPop 0.85s ease-out;
+}
+
+@keyframes countPop {
+  0% { transform: scale(0.3); opacity: 0; }
+  30% { transform: scale(1.12); opacity: 1; }
+  60% { transform: scale(1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
 /* ---- Start screen ---- */
 .title {
   font-size: clamp(1.4rem, 8.5vw, 4.5rem);

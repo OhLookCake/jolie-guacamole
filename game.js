@@ -16,6 +16,10 @@ const timerEl = document.getElementById("timer");
 const liveCorrectEl = document.getElementById("live-correct");
 const livePassEl = document.getElementById("live-pass");
 
+// --- Countdown elements ---
+const countdownEl = document.getElementById("countdown");
+const countdownNumEl = document.getElementById("countdown-num");
+
 // --- Results elements ---
 const finalCorrectEl = document.getElementById("final-correct");
 const finalPassEl = document.getElementById("final-pass");
@@ -35,6 +39,7 @@ let correct = [];
 let passed = [];
 let timeLeft = ROUND_SECONDS;
 let timerId = null;
+let countdownId = null; // pending countdown step timeout
 let locked = false; // ignore input while a card animates out
 
 function showScreen(screen) {
@@ -74,15 +79,49 @@ function startGame() {
   correct = [];
   passed = [];
   timeLeft = ROUND_SECONDS;
-  locked = false;
+  locked = true; // block input until the countdown finishes
   liveCorrectEl.textContent = "0";
   livePassEl.textContent = "0";
   timerEl.textContent = String(timeLeft);
   timerEl.classList.remove("low");
+  cardText.textContent = ""; // hide any leftover card behind the overlay
+
+  clearInterval(timerId);
+  timerId = null;
+  clearTimeout(countdownId);
 
   showScreen(playScreen);
-  nextCard();
+  runCountdown(beginRound);
+}
 
+// Show 3...2...1...Go! over the play screen, then invoke `done`.
+function runCountdown(done) {
+  const steps = ["3", "2", "1", "Go!"];
+  let i = 0;
+  countdownEl.classList.remove("hidden");
+
+  const step = () => {
+    countdownNumEl.textContent = steps[i];
+    // restart the pop animation for each step
+    countdownNumEl.classList.remove("pop");
+    void countdownNumEl.offsetWidth;
+    countdownNumEl.classList.add("pop");
+
+    i += 1;
+    const last = i >= steps.length;
+    countdownId = setTimeout(last ? finish : step, last ? 400 : 800);
+  };
+
+  const finish = () => {
+    countdownEl.classList.add("hidden");
+    done();
+  };
+
+  step();
+}
+
+function beginRound() {
+  nextCard(); // resetCardPosition() clears `locked`
   clearInterval(timerId);
   timerId = setInterval(tick, 1000);
 }
